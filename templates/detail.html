@@ -1,0 +1,33 @@
+{{template "layout" .}}
+{{define "content"}}
+<div class="page-header">
+    <h1>{{.Contact.Name}}</h1>
+    <div class="header-actions">
+        <a href="/contacts/{{.Contact.ID}}/edit" class="btn btn-primary">Edit</a>
+        <form method="POST" action="/contacts/{{.Contact.ID}}/delete" class="inline" onsubmit="return confirm('Delete this contact?')">
+            <button type="submit" class="btn btn-danger">Delete</button>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <dl>
+        <dt>Email</dt>
+        <dd><a href="mailto:{{.Contact.Email}}">{{.Contact.Email}}</a></dd>
+
+        <dt>Phone</dt>
+        <dd>{{if .Contact.Phone}}{{.Contact.Phone}}{{else}}<span class="muted">—</span>{{end}}</dd>
+
+        <dt>Notes</dt>
+        <dd>{{if .Contact.Notes}}{{.Contact.Notes}}{{else}}<span class="muted">No notes</span>{{end}}</dd>
+
+        <dt>Created</dt>
+        <dd>{{.Contact.CreatedAt.Format "Jan 02, 2006 3:04 PM"}}</dd>
+
+        <dt>Updated</dt>
+        <dd>{{.Contact.UpdatedAt.Format "Jan 02, 2006 3:04 PM"}}</dd>
+    </dl>
+</div>
+
+<a href="/" class="btn">&larr; Back to list</a>
+{{end}}

@@ -1,0 +1,37 @@
+{{template "layout" .}}
+{{define "content"}}
+<div class="page-header">
+    <h1>{{.Title}}</h1>
+</div>
+
+<div class="card">
+    <form method="POST" action="{{if .Contact.ID}}/contacts/{{.Contact.ID}}{{else}}/contacts{{end}}">
+        <div class="form-group{{if index .Errors "name"}} has-error{{end}}">
+            <label for="name">Name <span class="required">*</span></label>
+            <input type="text" id="name" name="name" value="{{.Contact.Name}}" required>
+            {{if index .Errors "name"}}<span class="error">{{index .Errors "name"}}</span>{{end}}
+        </div>
+
+        <div class="form-group{{if index .Errors "email"}} has-error{{end}}">
+            <label for="email">Email <span class="required">*</span></label>
+            <input type="email" id="email" name="email" value="{{.Contact.Email}}" required>
+            {{if index .Errors "email"}}<span class="error">{{index .Errors "email"}}</span>{{end}}
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" name="phone" value="{{.Contact.Phone}}">
+        </div>
+
+        <div class="form-group">
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes" rows="4">{{.Contact.Notes}}</textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">{{if .Contact.ID}}Update{{else}}Create{{end}} Contact</button>
+            <a href="{{if .Contact.ID}}/contacts/{{.Contact.ID}}{{else}}/{{end}}" class="btn">Cancel</a>
+        </div>
+    </form>
+</div>
+{{end}}

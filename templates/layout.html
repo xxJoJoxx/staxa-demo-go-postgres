@@ -1,0 +1,28 @@
+{{define "layout"}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}} — Contact Manager</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">Contact Manager</a>
+            <span class="badge">Staxa Demo</span>
+        </nav>
+    </header>
+    <main>
+        {{if .Flash}}
+        <div class="flash flash-{{.Flash.Type}}">{{.Flash.Message}}</div>
+        {{end}}
+        {{template "content" .}}
+    </main>
+    <footer>
+        <p>Go + Chi + PostgreSQL &mdash; Staxa Demo App</p>
+    </footer>
+</body>
+</html>
+{{end}}
